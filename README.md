@@ -36,7 +36,7 @@ A complete, zero-dependency Python framework implementing **3-tier progressive d
 - `benchmark/compare.py` — A/B token & output-to-input ratio evaluator.
 - `tests/test_all.py` — Full `unittest` suite covering every module and workflow.
 
-## v2 Upgrades (Beating Ponytail + Graphify)
+## v2 Upgrades
 
 - **Token-Budgeted Incremental Code Graph:** `python3 skills/repo-map/scripts/code_graph.py query <symbol> --budget 600`
 - **Mechanical Reuse-First Pre-Flight:** `python3 skills/minimal-code/scripts/reuse_check.py "<task>"`
