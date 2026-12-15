@@ -258,6 +258,24 @@ class TestLowTokenSkillsFramework(unittest.TestCase):
         self.assertGreater(results["saved_vs_raw_pct"], 90.0)
         self.assertGreater(results["saved_vs_unbudgeted_graph_pct"], 85.0)
 
+    def test_domain_preprocess_scripts_work_on_file_and_query(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tf = pathlib.Path(tmp) / "main.tf"
+            tf.write_text('resource "aws_s3_bucket" "b" {}\ncidr_blocks = ["0.0.0.0/0"]\n', encoding="utf-8")
+            script = REPO_ROOT / "skills/terraform-iac/scripts/preprocess.py"
+            res = subprocess.run([sys.executable, str(script), str(tf)], capture_output=True, text=True, check=True)
+            data = json.loads(res.stdout)
+            self.assertEqual(data["skill"], "terraform-iac")
+            self.assertEqual(data["mode"], "file")
+            self.assertGreaterEqual(len(data["signal_hits"]), 2)
+
+            q_script = REPO_ROOT / "skills/system-design-engineer/scripts/preprocess.py"
+            q_res = subprocess.run([sys.executable, str(q_script), "URL shortener 10k QPS"], capture_output=True, text=True, check=True)
+            q_data = json.loads(q_res.stdout)
+            self.assertEqual(q_data["mode"], "query")
+            self.assertEqual(q_data["skill"], "system-design-engineer")
+            self.assertTrue(len(q_data["checks"]) >= 2)
+
 
 if __name__ == "__main__":
     unittest.main()

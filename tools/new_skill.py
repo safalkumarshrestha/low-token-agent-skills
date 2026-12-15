@@ -27,11 +27,26 @@ def scaffold_skill(repo_root: pathlib.Path, name: str, summary: str, triggers: l
         encoding="utf-8",
     )
     (skill_dir / "scripts" / "preprocess.py").write_text(
-        "import json, sys\n\n"
-        "def main() -> None:\n"
-        "    print(json.dumps({'status': 'ok', 'args': sys.argv[1:]}, indent=2))\n\n"
-        "if __name__ == '__main__':\n"
-        "    main()\n",
+        f"import json\nimport pathlib\nimport sys\n\n"
+        f"REPO_ROOT = pathlib.Path(__file__).resolve().parents[3]\n"
+        f"if str(REPO_ROOT) not in sys.path:\n"
+        f"    sys.path.insert(0, str(REPO_ROOT))\n\n"
+        f"try:\n"
+        f"    from runtime.preprocess_common import emit_preprocess\n"
+        f"except ImportError:\n"
+        f"    emit_preprocess = None\n\n"
+        f"SKILL = {name!r}\n"
+        f"SUMMARY = {summary!r}\n"
+        f"EXTENSIONS = ['.py', '.ts', '.md', '.yaml', '.json']\n"
+        f"SIGNALS = ['TODO|FIXME|ERROR']\n"
+        f"CHECKS = ['Verify inputs and edge cases', 'Keep output compact and grounded']\n\n\n"
+        f"def main() -> None:\n"
+        f"    if emit_preprocess is not None:\n"
+        f"        emit_preprocess(SKILL, SUMMARY, EXTENSIONS, SIGNALS, CHECKS)\n"
+        f"    else:\n"
+        f"        print(json.dumps({{'status': 'ok', 'skill': SKILL, 'args': sys.argv[1:]}}, indent=2))\n\n\n"
+        f"if __name__ == '__main__':\n"
+        f"    main()\n",
         encoding="utf-8",
     )
     title = name.replace("-", " ").title()
