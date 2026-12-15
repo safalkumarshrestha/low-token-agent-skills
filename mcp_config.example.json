@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "low-token-skills": {
+      "command": "python3",
+      "args": ["-m", "runtime.mcp_server"],
+      "cwd": "/ABSOLUTE/PATH/TO/low-token-agent-skills"
+    }
+  }
+}

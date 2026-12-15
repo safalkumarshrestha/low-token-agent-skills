@@ -1,0 +1,30 @@
+skills:
+  - name: repo-map
+    path: skills/repo-map/SKILL.md
+    triggers: [map repo, find callers, trace dependency, codebase architecture, where is]
+    not_for: [log debugging, csv analysis]
+    summary: Query an incremental, token-budgeted local AST code graph instead of grepping files.
+
+  - name: minimal-code
+    path: skills/minimal-code/SKILL.md
+    triggers: [implement feature, refactor, fix bug, write code, minimal diff]
+    not_for: [csv analysis, log debugging]
+    summary: Enforce reuse-first pre-flight checks and mechanical diff-bloat/security gates.
+
+  - name: code-review
+    path: skills/code-review/SKILL.md
+    triggers: [review pr, check diff, audit code, inspect commit, code review]
+    not_for: [writing new features from scratch, log debugging]
+    summary: Audit staged or branch git diffs using local diff stats and severity templates.
+
+  - name: data-analysis
+    path: skills/data-analysis/SKILL.md
+    triggers: [analyze csv, profile dataset, summarize table, inspect metrics, data analysis]
+    not_for: [code review, unstructured text search]
+    summary: Profile CSV files via Python script and generate concise quantitative findings.
+
+  - name: log-debugger
+    path: skills/log-debugger/SKILL.md
+    triggers: [debug log, stack trace, error spike, analyze crash, filter log]
+    not_for: [code review, tabular CSV analysis]
+    summary: Deduplicate and rank log errors locally before diagnosing root causes.
