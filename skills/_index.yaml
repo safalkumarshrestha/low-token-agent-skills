@@ -677,3 +677,21 @@ skills:
     triggers: [system design, architecture, scalability, distributed system, capacity planning, high availability]
     not_for: [css styling, log debugging]
     summary: Design scalable, fault-tolerant distributed systems, data flows, and capacity plans.
+
+  - name: graphics-designer
+    path: skills/graphics-designer/SKILL.md
+    triggers: [graphic design, branding, logo, typography, poster, layout, visual asset]
+    not_for: [backend api, database migration]
+    summary: Create visual concepts, brand assets, typography, color systems, and layouts.
+
+  - name: human-reviewer
+    path: skills/human-reviewer/SKILL.md
+    triggers: [human review, hitl, quality check, sanity check, review output, editorial review]
+    not_for: [automated unit test, css styling]
+    summary: Perform human-in-the-loop quality, tone, accuracy, and edge-case review.
+
+  - name: animator
+    path: skills/animator/SKILL.md
+    triggers: [animation, keyframe, 2d animation, 3d animation, lottie, rigging, timing]
+    not_for: [database query, log debugging]
+    summary: Design 2D/3D and UI animations with timing, easing, and keyframe specs.
