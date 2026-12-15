@@ -4,10 +4,10 @@ description: Perform human-in-the-loop quality, tone, accuracy, and edge-case re
 ---
 
 ## Workflow
-1. Check the output against user intent, constraints, and acceptance criteria.
-2. Verify factual accuracy, tone, clarity, and edge cases; flag any gaps or hallucinations.
-3. Return concise, actionable feedback or approve with minimal edits.
+1. Run `python3 skills/human-reviewer/scripts/preprocess.py <target>` before reading raw inputs.
+2. Check the output against user intent, factual accuracy, tone, clarity, and edge cases; flag any gaps or hallucinations.
+3. Format final output using `skills/human-reviewer/templates/report.md`.
 
 ## Rules
-- Never rubber-stamp unverified claims; call out missing evidence or ambiguity.
-- Prioritize high-impact issues (correctness, safety, UX) over nitpicks.
+- Keep prompt input compact; rely on script JSON output.
+- Never rubber-stamp unverified claims; prioritize correctness, safety, and UX over nitpicks.

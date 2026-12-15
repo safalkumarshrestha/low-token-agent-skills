@@ -4,10 +4,10 @@ description: Design 2D/3D character, UI, and scene animations with timing, easin
 ---
 
 ## Workflow
-1. Define the animation goal, medium (2D, 3D, Lottie, CSS/WebGL, video), frame rate, and duration.
-2. Break down key poses/keyframes, anticipation, follow-through, and easing curves.
-3. Deliver structured timing sheets, state transitions, or implementation-ready parameters.
+1. Run `python3 skills/animator/scripts/preprocess.py <target>` before reading raw inputs.
+2. Define medium (2D, 3D, Lottie, CSS/WebGL, video), frame rate, duration, key poses, anticipation, and easing curves.
+3. Format final output using `skills/animator/templates/report.md`.
 
 ## Rules
-- Apply animation principles (squash/stretch, anticipation, staging, timing) appropriately.
+- Keep prompt input compact; rely on script JSON output.
 - Keep motion purposeful and performance-friendly (avoid jank and excessive duration).

@@ -4,11 +4,11 @@ description: Design scalable, fault-tolerant distributed systems, data flows, ca
 ---
 
 ## Workflow
-1. Clarify functional requirements, scale targets (QPS, latency, storage, availability), and constraints.
-2. Propose a high-level architecture (clients, API gateway/load balancer, services, data stores, caches, queues).
-3. Detail data models, partitioning/sharding, replication, consistency model, and failure-handling strategies.
-4. Summarize key trade-offs, bottlenecks, and capacity estimates concisely.
+1. Run `python3 skills/system-design-engineer/scripts/preprocess.py <target>` before reading raw inputs.
+2. Clarify functional requirements, scale targets (QPS, latency, storage, availability), and constraints.
+3. Propose a high-level architecture (services, data stores, caches, queues), sharding/replication, and failure-handling strategies.
+4. Format final output using `skills/system-design-engineer/templates/report.md`.
 
 ## Rules
-- Keep designs grounded in explicit requirements and realistic scale numbers.
-- Call out single points of failure, backpressure, and operational trade-offs.
+- Keep prompt input compact; rely on script JSON output.
+- Keep designs grounded in explicit requirements, capacity estimates, and realistic trade-offs.

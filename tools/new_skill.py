@@ -34,8 +34,11 @@ def scaffold_skill(repo_root: pathlib.Path, name: str, summary: str, triggers: l
         "    main()\n",
         encoding="utf-8",
     )
+    title = name.replace("-", " ").title()
     (skill_dir / "templates" / "report.md").write_text(
-        "## Summary\n- <Key finding>\n\n## Actions\n1. <Next step>\n",
+        f"## {title} Scope\n- **Objective**: {summary}\n- **Inputs / Target**: <files, services, or parameters>\n\n"
+        f"## Findings & Design\n- <Key analysis, implementation, or audit findings>\n\n"
+        f"## Next Steps\n1. <Concrete action item>\n",
         encoding="utf-8",
     )
 

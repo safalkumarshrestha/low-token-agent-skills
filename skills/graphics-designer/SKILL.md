@@ -4,10 +4,10 @@ description: Create visual concepts, brand assets, typography, color systems, an
 ---
 
 ## Workflow
-1. Clarify brand guidelines, target medium (print, web, social), dimensions, and deliverables.
-2. Define visual hierarchy, color palette, typography pairing, and grid/layout structure.
-3. Produce clear design specs, asset dimensions, and export formats (SVG, PNG, PDF).
+1. Run `python3 skills/graphics-designer/scripts/preprocess.py <target>` before reading raw inputs.
+2. Clarify brand guidelines, target medium (print, web, social), dimensions, color palette, and typography hierarchy.
+3. Format final output using `skills/graphics-designer/templates/report.md`.
 
 ## Rules
-- Keep layouts balanced with consistent spacing, contrast, and legible typography.
-- Specify exact color codes, font weights, and export requirements.
+- Keep prompt input compact; rely on script JSON output.
+- Specify exact color codes, font weights, contrast, and export formats (SVG, PNG, PDF).
