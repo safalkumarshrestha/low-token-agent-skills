@@ -19,7 +19,7 @@ REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
 class TestLowTokenSkillsFramework(unittest.TestCase):
     def test_router_matches_correct_skill_and_respects_not_for(self):
         entries = parse_index_yaml(REPO_ROOT / "skills" / "_index.yaml")
-        self.assertEqual(len(entries), 5)
+        self.assertGreaterEqual(len(entries), 100)
         self.assertEqual(match_skill("Please review PR for auth changes", entries).name, "code-review")
         self.assertEqual(match_skill("Analyze CSV sales.csv for nulls", entries).name, "data-analysis")
         self.assertEqual(match_skill("Debug log crash spike in prod.log", entries).name, "log-debugger")
@@ -142,7 +142,7 @@ class TestLowTokenSkillsFramework(unittest.TestCase):
         tool_names = [t["name"] for t in responses[1]["result"]["tools"]]
         self.assertTrue({"list_skills", "load_skill", "run_skill_script", "query_code_graph", "reuse_check", "diff_gate"}.issubset(set(tool_names)))
         skills_list = json.loads(responses[2]["result"]["content"][0]["text"])
-        self.assertEqual(len(skills_list), 5)
+        self.assertGreaterEqual(len(skills_list), 100)
         self.assertIn("name: code-review", responses[3]["result"]["content"][0]["text"])
 
     def test_new_skill_scaffolder(self):

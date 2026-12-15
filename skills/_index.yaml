@@ -28,3 +28,645 @@ skills:
     triggers: [debug log, stack trace, error spike, analyze crash, filter log]
     not_for: [code review, tabular CSV analysis]
     summary: Deduplicate and rank log errors locally before diagnosing root causes.
+
+  - name: backend-dev
+    path: skills/backend-dev/SKILL.md
+    triggers: [backend, api, endpoint, database, service, server]
+    not_for: [frontend ui, css, log debugging]
+    summary: Design and implement backend APIs, services, and data models with minimal token overhead.
+
+  - name: frontend-dev
+    path: skills/frontend-dev/SKILL.md
+    triggers: [frontend, ui, component, css, react, page]
+    not_for: [database migration, log debugging]
+    summary: Build and refine frontend UI components, state, and styles with minimal diffs.
+
+  - name: fullstack-dev
+    path: skills/fullstack-dev/SKILL.md
+    triggers: [fullstack, end-to-end, feature, integrate, full stack]
+    not_for: [csv analysis, log debugging]
+    summary: Coordinate end-to-end features across frontend, backend API, and tests.
+
+  - name: devops-sre
+    path: skills/devops-sre/SKILL.md
+    triggers: [devops, sre, docker, ci, cd, deploy, infra, kubernetes]
+    not_for: [frontend ui, csv analysis]
+    summary: Automate CI/CD, containers, and infrastructure with minimal config and log noise.
+
+  - name: qa-engineer
+    path: skills/qa-engineer/SKILL.md
+    triggers: [qa, test plan, regression, e2e, verify, bug repro]
+    not_for: [infra deploy, csv analysis]
+    summary: Design targeted test cases, reproduce bugs, and verify regressions.
+
+  - name: appsec-engineer
+    path: skills/appsec-engineer/SKILL.md
+    triggers: [security, appsec, vulnerability, owasp, auth audit, secrets]
+    not_for: [css styling, csv analysis]
+    summary: Audit auth, secrets, dependencies, and OWASP risks with minimal false positives.
+
+  - name: tech-writer
+    path: skills/tech-writer/SKILL.md
+    triggers: [docs, documentation, readme, changelog, api docs, guide]
+    not_for: [log debugging, infra deploy]
+    summary: Write concise READMEs, API docs, and changelogs grounded in verified code.
+
+  - name: ml-engineer
+    path: skills/ml-engineer/SKILL.md
+    triggers: [ml, machine learning, model, training, eval, dataset]
+    not_for: [css styling, infra deploy]
+    summary: Train, evaluate, and debug ML models and data pipelines with minimal token overhead.
+
+  - name: mobile-dev
+    path: skills/mobile-dev/SKILL.md
+    triggers: [mobile, ios, android, flutter, react native, app]
+    not_for: [database migration, csv analysis]
+    summary: Build and debug iOS, Android, React Native, or Flutter mobile apps.
+
+  - name: data-engineer
+    path: skills/data-engineer/SKILL.md
+    triggers: [sql, etl, warehouse, schema, pipeline, database]
+    not_for: [frontend ui, css styling]
+    summary: Design SQL schemas, ETL pipelines, and query optimizations.
+
+  - name: product-manager
+    path: skills/product-manager/SKILL.md
+    triggers: [prd, product, user story, acceptance criteria, roadmap, spec]
+    not_for: [log debugging, sql tuning]
+    summary: Write concise PRDs, user stories, and acceptance criteria.
+
+  - name: ui-ux-designer
+    path: skills/ui-ux-designer/SKILL.md
+    triggers: [ux, ui design, accessibility, a11y, design system, wireframe]
+    not_for: [log debugging, database migration]
+    summary: Design accessible UI flows, design tokens, and component specs.
+
+  - name: aws-architect
+    path: skills/aws-architect/SKILL.md
+    triggers: [aws, ec2, s3, lambda, iam, cloudformation]
+    not_for: []
+    summary: Design and optimize AWS cloud architectures and IAM policies.
+
+  - name: gcp-architect
+    path: skills/gcp-architect/SKILL.md
+    triggers: [gcp, cloud run, bigquery, gke, pub sub]
+    not_for: []
+    summary: Design and manage Google Cloud services and IAM.
+
+  - name: azure-architect
+    path: skills/azure-architect/SKILL.md
+    triggers: [azure, aks, functions, arm, bicep]
+    not_for: []
+    summary: Design and manage Microsoft Azure resources and Entra ID.
+
+  - name: terraform-iac
+    path: skills/terraform-iac/SKILL.md
+    triggers: [terraform, tf, iac, state, hcl]
+    not_for: []
+    summary: Write modular, idempotent Terraform infrastructure as code.
+
+  - name: ansible-ops
+    path: skills/ansible-ops/SKILL.md
+    triggers: [ansible, playbook, inventory, provision]
+    not_for: []
+    summary: Automate server provisioning and configuration with Ansible.
+
+  - name: linux-admin
+    path: skills/linux-admin/SKILL.md
+    triggers: [linux, systemd, bash, chmod, journalctl]
+    not_for: []
+    summary: Troubleshoot Linux systems, systemd, permissions, and processes.
+
+  - name: network-engineer
+    path: skills/network-engineer/SKILL.md
+    triggers: [dns, tcp, tls, firewall, vpc, subnet]
+    not_for: []
+    summary: Diagnose DNS, TCP/IP, TLS, routing, and firewall issues.
+
+  - name: observability-sre
+    path: skills/observability-sre/SKILL.md
+    triggers: [prometheus, grafana, otel, slo, alerting]
+    not_for: []
+    summary: Set up metrics, traces, alerts, and SLOs.
+
+  - name: incident-commander
+    path: skills/incident-commander/SKILL.md
+    triggers: [incident, outage, sev1, mitigation, triage]
+    not_for: []
+    summary: Coordinate incident triage, mitigation, and status updates.
+
+  - name: finops-analyst
+    path: skills/finops-analyst/SKILL.md
+    triggers: [finops, cloud cost, billing, reserved, savings]
+    not_for: []
+    summary: Audit cloud spend, idle resources, and cost anomalies.
+
+  - name: rust-dev
+    path: skills/rust-dev/SKILL.md
+    triggers: [rust, cargo, borrow checker, tokio, crate]
+    not_for: []
+    summary: Write safe, idiomatic Rust with minimal allocations.
+
+  - name: go-dev
+    path: skills/go-dev/SKILL.md
+    triggers: [golang, go, goroutine, channel, gin]
+    not_for: []
+    summary: Build concurrent, idiomatic Go services and CLIs.
+
+  - name: python-dev
+    path: skills/python-dev/SKILL.md
+    triggers: [python, typing, pydantic, fastapi, poetry]
+    not_for: []
+    summary: Write clean, typed Python modules and packages.
+
+  - name: typescript-dev
+    path: skills/typescript-dev/SKILL.md
+    triggers: [typescript, ts, tsconfig, generics, zod]
+    not_for: []
+    summary: Write strict TypeScript with clean types and zero any.
+
+  - name: java-spring-dev
+    path: skills/java-spring-dev/SKILL.md
+    triggers: [java, spring, maven, gradle, jpa]
+    not_for: []
+    summary: Build and debug Java and Spring Boot services.
+
+  - name: csharp-dotnet-dev
+    path: skills/csharp-dotnet-dev/SKILL.md
+    triggers: [csharp, dotnet, aspnet, ef core, linq]
+    not_for: []
+    summary: Build and debug C# and .NET Core applications.
+
+  - name: graphql-architect
+    path: skills/graphql-architect/SKILL.md
+    triggers: [graphql, schema, resolver, apollo, federation]
+    not_for: []
+    summary: Design GraphQL schemas, resolvers, and dataloader batching.
+
+  - name: grpc-dev
+    path: skills/grpc-dev/SKILL.md
+    triggers: [grpc, protobuf, proto, streaming]
+    not_for: []
+    summary: Design Protocol Buffers and high-throughput gRPC services.
+
+  - name: microservices-arch
+    path: skills/microservices-arch/SKILL.md
+    triggers: [microservices, saga, event driven, eda]
+    not_for: []
+    summary: Design service boundaries, sagas, and event-driven flows.
+
+  - name: caching-specialist
+    path: skills/caching-specialist/SKILL.md
+    triggers: [redis, cache, ttl, invalidation, cdn]
+    not_for: []
+    summary: Design Redis/CDN caching strategies and invalidation.
+
+  - name: queue-engineer
+    path: skills/queue-engineer/SKILL.md
+    triggers: [kafka, rabbitmq, sqs, queue, dlq]
+    not_for: []
+    summary: Design Kafka, RabbitMQ, or SQS async job pipelines.
+
+  - name: auth-specialist
+    path: skills/auth-specialist/SKILL.md
+    triggers: [oauth, oidc, jwt, rbac, sso, saml]
+    not_for: []
+    summary: Implement OAuth2, OIDC, JWT, and RBAC/ABAC securely.
+
+  - name: react-dev
+    path: skills/react-dev/SKILL.md
+    triggers: [react, hooks, jsx, context, memo]
+    not_for: []
+    summary: Build modular React components and hooks with minimal re-renders.
+
+  - name: nextjs-dev
+    path: skills/nextjs-dev/SKILL.md
+    triggers: [nextjs, app router, ssr, rsc, vercel]
+    not_for: []
+    summary: Build Next.js App Router pages, server actions, and SSR.
+
+  - name: vue-dev
+    path: skills/vue-dev/SKILL.md
+    triggers: [vue, pinia, nuxt, composition api]
+    not_for: []
+    summary: Build Vue 3 Composition API components and Pinia stores.
+
+  - name: svelte-dev
+    path: skills/svelte-dev/SKILL.md
+    triggers: [svelte, sveltekit, stores, runes]
+    not_for: []
+    summary: Build Svelte and SvelteKit components with minimal bundle size.
+
+  - name: tailwind-stylist
+    path: skills/tailwind-stylist/SKILL.md
+    triggers: [tailwind, css, responsive, dark mode]
+    not_for: []
+    summary: Style responsive UIs cleanly with Tailwind CSS utilities.
+
+  - name: web-perf
+    path: skills/web-perf/SKILL.md
+    triggers: [lcp, cls, inp, lighthouse, bundle size]
+    not_for: []
+    summary: Audit Core Web Vitals, bundle size, and rendering bottlenecks.
+
+  - name: motion-designer
+    path: skills/motion-designer/SKILL.md
+    triggers: [animation, transition, framer motion, keyframes]
+    not_for: []
+    summary: Implement smooth, accessible CSS and JS UI animations.
+
+  - name: i18n-specialist
+    path: skills/i18n-specialist/SKILL.md
+    triggers: [i18n, l10n, locale, translation, rtl]
+    not_for: []
+    summary: Internationalize apps with locale formatting and translation keys.
+
+  - name: seo-specialist
+    path: skills/seo-specialist/SKILL.md
+    triggers: [seo, meta tags, sitemap, schema.org, og]
+    not_for: []
+    summary: Optimize semantic HTML, metadata, sitemaps, and structured data.
+
+  - name: prompt-engineer
+    path: skills/prompt-engineer/SKILL.md
+    triggers: [prompt, system prompt, few-shot, llm eval]
+    not_for: []
+    summary: Design deterministic, low-token prompts and evals.
+
+  - name: rag-architect
+    path: skills/rag-architect/SKILL.md
+    triggers: [rag, embeddings, vector, chunking, rerank]
+    not_for: []
+    summary: Design chunking, embeddings, hybrid search, and reranking.
+
+  - name: fine-tuning-eng
+    path: skills/fine-tuning-eng/SKILL.md
+    triggers: [fine-tune, lora, qlora, sft, dataset]
+    not_for: []
+    summary: Prepare datasets and LoRA/QLoRA fine-tuning runs.
+
+  - name: vector-db-eng
+    path: skills/vector-db-eng/SKILL.md
+    triggers: [pgvector, qdrant, pinecone, milvus, hnsw]
+    not_for: []
+    summary: Optimize pgvector, Pinecone, Qdrant, or Milvus indexes.
+
+  - name: data-viz
+    path: skills/data-viz/SKILL.md
+    triggers: [chart, plot, matplotlib, recharts, d3]
+    not_for: []
+    summary: Create clear charts and dashboards from structured data.
+
+  - name: ab-testing
+    path: skills/ab-testing/SKILL.md
+    triggers: [ab test, experiment, p-value, conversion]
+    not_for: []
+    summary: Design A/B experiments, sample sizes, and significance tests.
+
+  - name: feature-eng
+    path: skills/feature-eng/SKILL.md
+    triggers: [feature engineering, leakage, encoding]
+    not_for: []
+    summary: Engineer predictive features and prevent data leakage.
+
+  - name: mlops-engineer
+    path: skills/mlops-engineer/SKILL.md
+    triggers: [mlops, mlflow, drift, model serving, vllm]
+    not_for: []
+    summary: Automate model registries, serving, and drift monitoring.
+
+  - name: spark-engineer
+    path: skills/spark-engineer/SKILL.md
+    triggers: [spark, pyspark, parquet, shuffle, partition]
+    not_for: []
+    summary: Optimize PySpark jobs, partitioning, and shuffle stages.
+
+  - name: dbt-engineer
+    path: skills/dbt-engineer/SKILL.md
+    triggers: [dbt, jinja, mart, staging, lineage]
+    not_for: []
+    summary: Build tested, modular dbt SQL models and macros.
+
+  - name: pentester
+    path: skills/pentester/SKILL.md
+    triggers: [pentest, exploit, ssrf, sqli, xss]
+    not_for: []
+    summary: Identify exploitable attack paths and privilege escalations.
+
+  - name: threat-modeler
+    path: skills/threat-modeler/SKILL.md
+    triggers: [threat model, stride, attack surface]
+    not_for: []
+    summary: Run STRIDE threat modeling on architectures and data flows.
+
+  - name: soc2-compliance
+    path: skills/soc2-compliance/SKILL.md
+    triggers: [soc2, compliance, audit, controls, evidence]
+    not_for: []
+    summary: Map controls, evidence, and audit readiness for SOC 2.
+
+  - name: gdpr-privacy
+    path: skills/gdpr-privacy/SKILL.md
+    triggers: [gdpr, pii, privacy, retention, dsar]
+    not_for: []
+    summary: Audit PII handling, consent, retention, and deletion flows.
+
+  - name: container-sec
+    path: skills/container-sec/SKILL.md
+    triggers: [trivy, container security, non-root, sbom]
+    not_for: []
+    summary: Harden Dockerfiles, base images, and Kubernetes pod security.
+
+  - name: iam-auditor
+    path: skills/iam-auditor/SKILL.md
+    triggers: [iam, least privilege, policy, service account]
+    not_for: []
+    summary: Audit least-privilege roles, policies, and service accounts.
+
+  - name: crypto-engineer
+    path: skills/crypto-engineer/SKILL.md
+    triggers: [encryption, aes, hmac, kms, key rotation]
+    not_for: []
+    summary: Verify encryption, hashing, key rotation, and TLS configs.
+
+  - name: supply-chain-sec
+    path: skills/supply-chain-sec/SKILL.md
+    triggers: [sbom, dependents, lockfile, cve, supply chain]
+    not_for: []
+    summary: Audit dependencies, lockfiles, and CI provenance.
+
+  - name: load-tester
+    path: skills/load-tester/SKILL.md
+    triggers: [load test, k6, locust, rps, latency]
+    not_for: []
+    summary: Design k6/Locust load tests and identify bottlenecks.
+
+  - name: fuzz-tester
+    path: skills/fuzz-tester/SKILL.md
+    triggers: [fuzz, hypothesis, property test, edge case]
+    not_for: []
+    summary: Write property-based and fuzz tests for parsers and APIs.
+
+  - name: contract-tester
+    path: skills/contract-tester/SKILL.md
+    triggers: [contract test, pact, openapi, schema]
+    not_for: []
+    summary: Verify API producer/consumer contracts with Pact or OpenAPI.
+
+  - name: visual-regression
+    path: skills/visual-regression/SKILL.md
+    triggers: [visual regression, screenshot, playwright]
+    not_for: []
+    summary: Set up Playwright/Storybook visual diffing for UI.
+
+  - name: chaos-engineer
+    path: skills/chaos-engineer/SKILL.md
+    triggers: [chaos, fault injection, resilience, failover]
+    not_for: []
+    summary: Design fault-injection experiments for resilience.
+
+  - name: a11y-auditor
+    path: skills/a11y-auditor/SKILL.md
+    triggers: [wcag, aria, screen reader, keyboard nav]
+    not_for: []
+    summary: Audit WCAG 2.2 compliance, ARIA, and keyboard navigation.
+
+  - name: tech-recruiter
+    path: skills/tech-recruiter/SKILL.md
+    triggers: [hiring, rubric, interview, job description]
+    not_for: []
+    summary: Write clear engineering job descriptions and rubrics.
+
+  - name: onboarding-guide
+    path: skills/onboarding-guide/SKILL.md
+    triggers: [onboarding, 30-60-90, runbook, setup]
+    not_for: []
+    summary: Create 30-60-90 day engineering onboarding docs.
+
+  - name: postmortem-writer
+    path: skills/postmortem-writer/SKILL.md
+    triggers: [postmortem, rca, 5 whys, action items]
+    not_for: []
+    summary: Write blameless postmortems with root cause and action items.
+
+  - name: adr-author
+    path: skills/adr-author/SKILL.md
+    triggers: [adr, architecture decision, tradeoffs]
+    not_for: []
+    summary: Draft concise Architecture Decision Records.
+
+  - name: release-manager
+    path: skills/release-manager/SKILL.md
+    triggers: [release, semver, rollback, feature flag]
+    not_for: []
+    summary: Coordinate release checklists, semver, and rollback plans.
+
+  - name: support-triage
+    path: skills/support-triage/SKILL.md
+    triggers: [support, triage, repro, ticket, escalation]
+    not_for: []
+    summary: Triage customer bug reports into reproducible tickets.
+
+  - name: growth-analyst
+    path: skills/growth-analyst/SKILL.md
+    triggers: [funnel, cohort, retention, activation, dau]
+    not_for: []
+    summary: Analyze funnels, retention cohorts, and activation.
+
+  - name: oss-maintainer
+    path: skills/oss-maintainer/SKILL.md
+    triggers: [open source, license, mit, apache, contributing]
+    not_for: []
+    summary: Manage issues, PR templates, and license compliance.
+
+  - name: agile-coach
+    path: skills/agile-coach/SKILL.md
+    triggers: [agile, scrum, sprint, retro, kanban]
+    not_for: []
+    summary: Facilitate sprint planning, retros, and velocity tracking.
+
+  - name: okr-planner
+    path: skills/okr-planner/SKILL.md
+    triggers: [okr, objectives, key results, kpi]
+    not_for: []
+    summary: Draft measurable quarterly OKRs and key results.
+
+  - name: embedded-dev
+    path: skills/embedded-dev/SKILL.md
+    triggers: [embedded, firmware, rtos, uart, spi, i2c]
+    not_for: []
+    summary: Develop firmware for microcontrollers with tight memory budgets.
+
+  - name: game-dev
+    path: skills/game-dev/SKILL.md
+    triggers: [game dev, ecs, shader, unity, godot]
+    not_for: []
+    summary: Optimize game loops, shaders, and entity-component systems.
+
+  - name: web3-auditor
+    path: skills/web3-auditor/SKILL.md
+    triggers: [solidity, smart contract, reentrancy, gas]
+    not_for: []
+    summary: Audit Solidity smart contracts for reentrancy and gas.
+
+  - name: media-engineer
+    path: skills/media-engineer/SKILL.md
+    triggers: [ffmpeg, webrtc, hls, codec, transcode]
+    not_for: []
+    summary: Process audio/video streams with FFmpeg and WebRTC.
+
+  - name: browser-ext-dev
+    path: skills/browser-ext-dev/SKILL.md
+    triggers: [browser extension, manifest v3, content script]
+    not_for: []
+    summary: Build Manifest V3 Chrome/Firefox browser extensions.
+
+  - name: cli-architect
+    path: skills/cli-architect/SKILL.md
+    triggers: [cli, argparse, typer, cobra, exit code]
+    not_for: []
+    summary: Design ergonomic CLI tools with clear flags and exit codes.
+
+  - name: sdk-designer
+    path: skills/sdk-designer/SKILL.md
+    triggers: [sdk, client library, ergonomics, versioning]
+    not_for: []
+    summary: Design ergonomic, backwards-compatible client SDKs.
+
+  - name: compiler-dev
+    path: skills/compiler-dev/SKILL.md
+    triggers: [lexer, parser, ast, compiler, llvm]
+    not_for: []
+    summary: Build lexers, parsers, ASTs, and static analyzers.
+
+  - name: robotics-dev
+    path: skills/robotics-dev/SKILL.md
+    triggers: [ros2, robotics, kinematics, slam, lidar]
+    not_for: []
+    summary: Develop ROS2 nodes, kinematics, and sensor fusion.
+
+  - name: gis-engineer
+    path: skills/gis-engineer/SKILL.md
+    triggers: [gis, postgis, geojson, mapbox, spatial]
+    not_for: []
+    summary: Process GeoJSON, PostGIS queries, and map tiles.
+
+  - name: payments-dev
+    path: skills/payments-dev/SKILL.md
+    triggers: [stripe, payments, webhook, idempotency, billing]
+    not_for: []
+    summary: Integrate Stripe/payment webhooks with idempotency.
+
+  - name: search-engineer
+    path: skills/search-engineer/SKILL.md
+    triggers: [elasticsearch, opensearch, bm25, facets]
+    not_for: []
+    summary: Tune Elasticsearch/OpenSearch/Meilisearch relevance.
+
+  - name: email-deliverability
+    path: skills/email-deliverability/SKILL.md
+    triggers: [spf, dkim, dmarc, smtp, transactional email]
+    not_for: []
+    summary: Configure SPF, DKIM, DMARC, and transactional templates.
+
+  - name: pdf-generator
+    path: skills/pdf-generator/SKILL.md
+    triggers: [pdf, report, invoice, weasyprint, puppeteer]
+    not_for: []
+    summary: Generate accessible, pixel-accurate PDFs and invoices.
+
+  - name: scraper-engineer
+    path: skills/scraper-engineer/SKILL.md
+    triggers: [scraper, playwright, beautifulsoup, rate limit]
+    not_for: []
+    summary: Build polite, resilient web scrapers and parsers.
+
+  - name: websocket-dev
+    path: skills/websocket-dev/SKILL.md
+    triggers: [websocket, ws, realtime, heartbeat, pub sub]
+    not_for: []
+    summary: Build real-time WebSocket servers with heartbeats and rooms.
+
+  - name: state-machine-dev
+    path: skills/state-machine-dev/SKILL.md
+    triggers: [state machine, xstate, fsm, workflow]
+    not_for: []
+    summary: Model complex workflows with XState or finite state machines.
+
+  - name: monorepo-arch
+    path: skills/monorepo-arch/SKILL.md
+    triggers: [monorepo, turborepo, nx, bazel, workspace]
+    not_for: []
+    summary: Configure Turborepo, Nx, or Bazel monorepo builds.
+
+  - name: migration-specialist
+    path: skills/migration-specialist/SKILL.md
+    triggers: [migration, zero downtime, backfill, dual write]
+    not_for: []
+    summary: Plan zero-downtime database and API migrations.
+
+  - name: localization-qa
+    path: skills/localization-qa/SKILL.md
+    triggers: [l10n qa, plurals, utf8, truncation]
+    not_for: []
+    summary: Verify translated UIs for truncation, encoding, and plurals.
+
+  - name: ceo-advisor
+    path: skills/ceo-advisor/SKILL.md
+    triggers: [ceo, board, strategy, executive, vision, fundraising]
+    not_for: [code review, log debugging]
+    summary: Frame company strategy, board updates, and high-leverage executive decisions.
+
+  - name: cto-advisor
+    path: skills/cto-advisor/SKILL.md
+    triggers: [cto, tech strategy, build vs buy, architecture, platform]
+    not_for: [css styling, csv analysis]
+    summary: Align technical architecture, build-vs-buy, and engineering org strategy.
+
+  - name: cfo-analyst
+    path: skills/cfo-analyst/SKILL.md
+    triggers: [cfo, runway, burn rate, unit economics, forecast, p&l]
+    not_for: [log debugging, ui design]
+    summary: Model runway, unit economics, burn rate, and financial forecasts.
+
+  - name: coo-ops
+    path: skills/coo-ops/SKILL.md
+    triggers: [coo, operations, sla, process, cadence, execution]
+    not_for: [code review, sql tuning]
+    summary: Streamline cross-functional operations, SLAs, and execution cadence.
+
+  - name: eng-manager
+    path: skills/eng-manager/SKILL.md
+    triggers: [engineering manager, em, 1:1, capacity, performance review, delivery]
+    not_for: [css styling, pentest]
+    summary: Plan team capacity, 1:1s, performance reviews, and delivery.
+
+  - name: legal-counsel
+    path: skills/legal-counsel/SKILL.md
+    triggers: [legal, contract, nda, msa, terms, ip, counsel]
+    not_for: [log debugging, docker]
+    summary: Review contracts, SaaS terms, IP clauses, and compliance risks.
+
+  - name: people-ops
+    path: skills/people-ops/SKILL.md
+    triggers: [hr, people ops, compensation, policy, retention, culture]
+    not_for: [code review, sql]
+    summary: Design compensation bands, policies, and employee engagement.
+
+  - name: sales-exec
+    path: skills/sales-exec/SKILL.md
+    triggers: [sales, enterprise, proposal, rfp, deal, pipeline]
+    not_for: [log debugging, kubernetes]
+    summary: Structure enterprise discovery, proposals, and deal closing.
+
+  - name: marketing-lead
+    path: skills/marketing-lead/SKILL.md
+    triggers: [marketing, positioning, launch, campaign, copywriting, gtm]
+    not_for: [database migration, log debugging]
+    summary: Craft positioning, launch messaging, and demand-gen campaigns.
+
+  - name: customer-success
+    path: skills/customer-success/SKILL.md
+    triggers: [customer success, qbr, renewal, churn, nps, onboarding]
+    not_for: [code review, docker]
+    summary: Drive customer onboarding, QBRs, renewals, and churn prevention.

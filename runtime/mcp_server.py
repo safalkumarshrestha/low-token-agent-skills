@@ -15,7 +15,10 @@ class SessionBudget:
         self.limit_tokens = limit_tokens
         self.used_tokens = 0
 
-    def record_and_guard(self, text: str, tmp_dir: pathlib.Path) -> str:
+    def record_and_guard(self, text: str, tmp_dir: pathlib.Path, guard: bool = True) -> str:
+        if not guard:
+            self.used_tokens += estimate_tokens(text)
+            return text
         ratio = self.used_tokens / max(1, self.limit_tokens)
         # Tighten caps automatically once session crosses 70% of budget
         max_lines, max_chars = (55, 2400) if ratio >= 0.7 else (120, 6000)
@@ -103,7 +106,7 @@ def handle_request(req: dict, budget: SessionBudget, repo_root: pathlib.Path = R
         args = params.get("arguments") or {}
         try:
             raw = _dispatch_tool(name, args, repo_root)
-            guarded = budget.record_and_guard(raw, tmp_dir=repo_root / ".tmp_outputs")
+            guarded = budget.record_and_guard(raw, tmp_dir=repo_root / ".tmp_outputs", guard=(name != "list_skills"))
             return {
                 "jsonrpc": "2.0",
                 "id": req_id,
@@ -129,7 +132,7 @@ def _run_py(script_path: pathlib.Path, cli_args: list[str], cwd: pathlib.Path) -
 def _dispatch_tool(name: str, args: dict, repo_root: pathlib.Path) -> str:
     entries = {e.name: e for e in parse_index_yaml(repo_root / "skills" / "_index.yaml")}
     if name == "list_skills":
-        return json.dumps([{"name": e.name, "triggers": e.triggers, "summary": e.summary} for e in entries.values()], indent=2)
+        return json.dumps([{"name": e.name, "triggers": e.triggers, "summary": e.summary} for e in entries.values()], separators=(",", ":"))
     if name == "load_skill":
         skill_name = args.get("name", "")
         if skill_name not in entries:
