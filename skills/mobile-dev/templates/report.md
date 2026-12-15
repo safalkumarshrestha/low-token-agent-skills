@@ -1,5 +1,9 @@
-## Summary
-- <Key finding>
+## Mobile Dev Scope
+- **Objective**: Build and debug iOS, Android, React Native, or Flutter mobile apps.
+- **Inputs / Target**: <files, services, or parameters>
 
-## Actions
-1. <Next step>
+## Findings & Design
+- <Key analysis, implementation, or audit findings>
+
+## Next Steps
+1. <Concrete action item>

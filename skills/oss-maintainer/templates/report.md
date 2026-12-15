@@ -1,5 +1,9 @@
-## Summary
-- <Key finding>
+## Oss Maintainer Scope
+- **Objective**: Manage issues, PR templates, and license compliance.
+- **Inputs / Target**: <files, services, or parameters>
 
-## Actions
-1. <Next step>
+## Findings & Design
+- <Key analysis, implementation, or audit findings>
+
+## Next Steps
+1. <Concrete action item>

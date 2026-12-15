@@ -1,5 +1,9 @@
-## Summary
-- <Key finding>
+## Game Dev Scope
+- **Objective**: Optimize game loops, shaders, and entity-component systems.
+- **Inputs / Target**: <files, services, or parameters>
 
-## Actions
-1. <Next step>
+## Findings & Design
+- <Key analysis, implementation, or audit findings>
+
+## Next Steps
+1. <Concrete action item>

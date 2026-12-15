@@ -1,5 +1,9 @@
-## Summary
-- <Key finding>
+## Csharp Dotnet Dev Scope
+- **Objective**: Build and debug C# and .NET Core applications.
+- **Inputs / Target**: <files, services, or parameters>
 
-## Actions
-1. <Next step>
+## Findings & Design
+- <Key analysis, implementation, or audit findings>
+
+## Next Steps
+1. <Concrete action item>

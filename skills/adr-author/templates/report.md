@@ -1,5 +1,9 @@
-## Summary
-- <Key finding>
+## Adr Author Scope
+- **Objective**: Draft concise Architecture Decision Records.
+- **Inputs / Target**: <files, services, or parameters>
 
-## Actions
-1. <Next step>
+## Findings & Design
+- <Key analysis, implementation, or audit findings>
+
+## Next Steps
+1. <Concrete action item>

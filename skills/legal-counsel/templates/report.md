@@ -1,5 +1,9 @@
-## Summary
-- <Key finding>
+## Legal Counsel Scope
+- **Objective**: Review contracts, SaaS terms, IP clauses, and compliance risks.
+- **Inputs / Target**: <files, services, or parameters>
 
-## Actions
-1. <Next step>
+## Findings & Design
+- <Key analysis, implementation, or audit findings>
+
+## Next Steps
+1. <Concrete action item>

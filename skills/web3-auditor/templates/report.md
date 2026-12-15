@@ -1,5 +1,9 @@
-## Summary
-- <Key finding>
+## Web3 Auditor Scope
+- **Objective**: Audit Solidity smart contracts for reentrancy and gas.
+- **Inputs / Target**: <files, services, or parameters>
 
-## Actions
-1. <Next step>
+## Findings & Design
+- <Key analysis, implementation, or audit findings>
+
+## Next Steps
+1. <Concrete action item>

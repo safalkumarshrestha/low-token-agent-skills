@@ -1,5 +1,9 @@
-## Summary
-- <Key finding>
+## Iam Auditor Scope
+- **Objective**: Audit least-privilege roles, policies, and service accounts.
+- **Inputs / Target**: <files, services, or parameters>
 
-## Actions
-1. <Next step>
+## Findings & Design
+- <Key analysis, implementation, or audit findings>
+
+## Next Steps
+1. <Concrete action item>

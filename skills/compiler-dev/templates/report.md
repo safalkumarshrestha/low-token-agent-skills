@@ -1,5 +1,9 @@
-## Summary
-- <Key finding>
+## Compiler Dev Scope
+- **Objective**: Build lexers, parsers, ASTs, and static analyzers.
+- **Inputs / Target**: <files, services, or parameters>
 
-## Actions
-1. <Next step>
+## Findings & Design
+- <Key analysis, implementation, or audit findings>
+
+## Next Steps
+1. <Concrete action item>

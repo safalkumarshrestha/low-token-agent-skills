@@ -1,5 +1,9 @@
-## Summary
-- <Key finding>
+## Agile Coach Scope
+- **Objective**: Facilitate sprint planning, retros, and velocity tracking.
+- **Inputs / Target**: <files, services, or parameters>
 
-## Actions
-1. <Next step>
+## Findings & Design
+- <Key analysis, implementation, or audit findings>
+
+## Next Steps
+1. <Concrete action item>

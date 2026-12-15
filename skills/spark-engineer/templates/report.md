@@ -1,5 +1,9 @@
-## Summary
-- <Key finding>
+## Spark Engineer Scope
+- **Objective**: Optimize PySpark jobs, partitioning, and shuffle stages.
+- **Inputs / Target**: <files, services, or parameters>
 
-## Actions
-1. <Next step>
+## Findings & Design
+- <Key analysis, implementation, or audit findings>
+
+## Next Steps
+1. <Concrete action item>

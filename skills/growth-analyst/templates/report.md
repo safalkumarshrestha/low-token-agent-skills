@@ -1,5 +1,9 @@
-## Summary
-- <Key finding>
+## Growth Analyst Scope
+- **Objective**: Analyze funnels, retention cohorts, and activation.
+- **Inputs / Target**: <files, services, or parameters>
 
-## Actions
-1. <Next step>
+## Findings & Design
+- <Key analysis, implementation, or audit findings>
+
+## Next Steps
+1. <Concrete action item>

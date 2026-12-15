@@ -1,5 +1,9 @@
-## Summary
-- <Key finding>
+## Contract Tester Scope
+- **Objective**: Verify API producer/consumer contracts with Pact or OpenAPI.
+- **Inputs / Target**: <files, services, or parameters>
 
-## Actions
-1. <Next step>
+## Findings & Design
+- <Key analysis, implementation, or audit findings>
+
+## Next Steps
+1. <Concrete action item>

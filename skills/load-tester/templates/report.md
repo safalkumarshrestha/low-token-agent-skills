@@ -1,5 +1,9 @@
-## Summary
-- <Key finding>
+## Load Tester Scope
+- **Objective**: Design k6/Locust load tests and identify bottlenecks.
+- **Inputs / Target**: <files, services, or parameters>
 
-## Actions
-1. <Next step>
+## Findings & Design
+- <Key analysis, implementation, or audit findings>
+
+## Next Steps
+1. <Concrete action item>

@@ -1,5 +1,9 @@
-## Summary
-- <Key finding>
+## Observability Sre Scope
+- **Objective**: Set up metrics, traces, alerts, and SLOs.
+- **Inputs / Target**: <files, services, or parameters>
 
-## Actions
-1. <Next step>
+## Findings & Design
+- <Key analysis, implementation, or audit findings>
+
+## Next Steps
+1. <Concrete action item>

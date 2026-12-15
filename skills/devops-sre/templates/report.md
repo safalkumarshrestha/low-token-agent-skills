@@ -1,5 +1,9 @@
-## Summary
-- <Key finding>
+## Devops Sre Scope
+- **Objective**: Automate CI/CD, containers, and infrastructure with minimal config and log noise.
+- **Inputs / Target**: <files, services, or parameters>
 
-## Actions
-1. <Next step>
+## Findings & Design
+- <Key analysis, implementation, or audit findings>
+
+## Next Steps
+1. <Concrete action item>

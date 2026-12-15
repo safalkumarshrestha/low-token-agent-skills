@@ -1,5 +1,9 @@
-## Summary
-- <Key finding>
+## Queue Engineer Scope
+- **Objective**: Design Kafka, RabbitMQ, or SQS async job pipelines.
+- **Inputs / Target**: <files, services, or parameters>
 
-## Actions
-1. <Next step>
+## Findings & Design
+- <Key analysis, implementation, or audit findings>
+
+## Next Steps
+1. <Concrete action item>

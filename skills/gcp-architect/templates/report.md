@@ -1,5 +1,9 @@
-## Summary
-- <Key finding>
+## Gcp Architect Scope
+- **Objective**: Design and manage Google Cloud services and IAM.
+- **Inputs / Target**: <files, services, or parameters>
 
-## Actions
-1. <Next step>
+## Findings & Design
+- <Key analysis, implementation, or audit findings>
+
+## Next Steps
+1. <Concrete action item>

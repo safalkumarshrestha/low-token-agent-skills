@@ -1,5 +1,9 @@
-## Summary
-- <Key finding>
+## Finops Analyst Scope
+- **Objective**: Audit cloud spend, idle resources, and cost anomalies.
+- **Inputs / Target**: <files, services, or parameters>
 
-## Actions
-1. <Next step>
+## Findings & Design
+- <Key analysis, implementation, or audit findings>
+
+## Next Steps
+1. <Concrete action item>
