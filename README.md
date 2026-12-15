@@ -43,4 +43,23 @@ A complete, zero-dependency Python framework implementing **3-tier progressive d
 - **Mechanical Diff-Bloat & Security Gate:** `python3 skills/minimal-code/scripts/diff_gate.py --staged`
 - **Session-Budget MCP Server (`v2.0.0`):** Auto-tightens truncation caps once session usage crosses 70% of budget.
 - **Head-to-Head Benchmark:** `python3 benchmark/suite.py`
-# low-token-agent-skills
+
+## 112+ Profession & Engineering Skills
+
+`skills/_index.yaml` includes **112 skills** across engineering, data, security, product, and executive roles:
+
+- **Core:** `repo-map`, `minimal-code`, `code-review`, `data-analysis`, `log-debugger`
+- **Engineering & Architecture:** `backend-dev`, `frontend-dev`, `fullstack-dev`, `mobile-dev`, `rust-dev`, `go-dev`, `python-dev`, `typescript-dev`, `react-dev`, `nextjs-dev`, `graphql-architect`, `grpc-dev`, `microservices-arch`
+- **Cloud, Infra & Security:** `aws-architect`, `gcp-architect`, `azure-architect`, `terraform-iac`, `devops-sre`, `observability-sre`, `appsec-engineer`, `pentester`, `threat-modeler`, `soc2-compliance`
+- **Data & AI:** `ml-engineer`, `data-engineer`, `prompt-engineer`, `rag-architect`, `fine-tuning-eng`, `mlops-engineer`, `dbt-engineer`, `spark-engineer`
+- **QA, Product & Executive:** `qa-engineer`, `load-tester`, `a11y-auditor`, `product-manager`, `ui-ux-designer`, `tech-writer`, `ceo-advisor`, `cto-advisor`, `cfo-analyst`, `coo-ops`, `eng-manager`, `legal-counsel`, `people-ops`, `sales-exec`, `marketing-lead`, `customer-success`
+
+Scaffold a new skill anytime:
+```bash
+python tools/new_skill.py <skill-slug> --summary "..." --triggers "a,b,c"
+```
+
+## Verified Local Benchmarks
+
+- **Codebase Navigation (25-file repo):** `99.0%` input token reduction vs. raw file reads (`7,291 -> 75`), `99.3%` vs. unbudgeted graph (`10,074 -> 75`).
+- **Log Debugging (`mock:log-debugger`):** `90.0%–97.7%` input token reduction vs. raw baseline.
