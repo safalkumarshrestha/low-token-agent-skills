@@ -637,7 +637,7 @@ skills:
 
   - name: eng-manager
     path: skills/eng-manager/SKILL.md
-    triggers: [engineering manager, em, 1:1, capacity, performance review, delivery]
+    triggers: [engineering manager, 1:1, capacity, performance review, delivery]
     not_for: [css styling, pentest]
     summary: Plan team capacity, 1:1s, performance reviews, and delivery.
 
@@ -670,3 +670,10 @@ skills:
     triggers: [customer success, qbr, renewal, churn, nps, onboarding]
     not_for: [code review, docker]
     summary: Drive customer onboarding, QBRs, renewals, and churn prevention.
+
+
+  - name: system-design-engineer
+    path: skills/system-design-engineer/SKILL.md
+    triggers: [system design, architecture, scalability, distributed system, capacity planning, high availability]
+    not_for: [css styling, log debugging]
+    summary: Design scalable, fault-tolerant distributed systems, data flows, and capacity plans.
