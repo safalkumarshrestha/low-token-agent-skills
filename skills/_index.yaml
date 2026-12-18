@@ -695,3 +695,39 @@ skills:
     triggers: [animation, keyframe, 2d animation, 3d animation, lottie, rigging, timing]
     not_for: [database query, log debugging]
     summary: Design 2D/3D and UI animations with timing, easing, and keyframe specs.
+
+  - name: git-automation
+    path: skills/git-automation/SKILL.md
+    triggers: [commit message, conventional commit, pr description, changelog, git automation]
+    not_for: [csv analysis, log debugging]
+    summary: Generate Conventional Commits, PR descriptions, and changelogs from git metadata.
+
+  - name: test-generator
+    path: skills/test-generator/SKILL.md
+    triggers: [write tests, generate tests, unit tests, pytest, vitest, jest]
+    not_for: [css styling, infra deploy]
+    summary: Auto-detect project test frameworks and generate minimal, idiomatic tests.
+
+  - name: openclaw-skill-dev
+    path: skills/openclaw-skill-dev/SKILL.md
+    triggers: [openclaw, openclaw skill, openclaw.json, agentskills, skill bundle]
+    not_for: [csv analysis, log debugging]
+    summary: Build, validate, and package OpenClaw and AgentSkills SKILL.md bundles.
+
+  - name: lead-gen-outreach
+    path: skills/lead-gen-outreach/SKILL.md
+    triggers: [lead gen, leads, cold email, outreach, prospect list, icp]
+    not_for: [code review, log debugging]
+    summary: Deduplicate lead lists, score ICP fit, and draft personalized B2B outreach.
+
+  - name: growth-seo-audit
+    path: skills/growth-seo-audit/SKILL.md
+    triggers: [seo audit, geo, llms.txt, growth teardown, serp, ai search]
+    not_for: [database migration, log debugging]
+    summary: Audit technical SEO, AI search (GEO) readiness, and competitor growth teardowns.
+
+  - name: grandfather-storytelling
+    path: skills/grandfather-storytelling/SKILL.md
+    triggers: [storytelling, story, folklore, narrative, reel script, youtube script, emotional hook, oral story, fable, rewrite story]
+    not_for: [poem, poetry, code review, sql, log debugging, kubernetes]
+    summary: Craft resonant stories, scripts, and folklore with Nepali, Indian, and global grandfather oral craft.

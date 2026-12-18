@@ -277,5 +277,129 @@ class TestLowTokenSkillsFramework(unittest.TestCase):
             self.assertTrue(len(q_data["checks"]) >= 2)
 
 
+    def test_all_skills_frontmatter_and_agensi_packaging(self):
+        import zipfile
+        from tools.package_agensi import build_packs, validate_skill_md
+
+        skill_dirs = sorted(p for p in (REPO_ROOT / "skills").iterdir() if p.is_dir())
+        self.assertEqual(len(skill_dirs), 122)
+        for sdir in skill_dirs:
+            name, desc = validate_skill_md(sdir)
+            self.assertEqual(name, sdir.name)
+            self.assertGreater(len(desc), 20)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            out_dir = pathlib.Path(tmp)
+            summaries = build_packs(out_dir=out_dir)
+            self.assertEqual(len(summaries), 8)
+            self.assertEqual(sum(s["skills"] for s in summaries), 122)
+            for s in summaries:
+                self.assertLessEqual(s["files"], 100)
+                self.assertLessEqual(s["bytes"], 5 * 1024 * 1024)
+                with zipfile.ZipFile(out_dir / s["zip"], "r") as zf:
+                    names = zf.namelist()
+                    self.assertFalse(any("__pycache__" in n or n.endswith(".pyc") for n in names))
+
+    def test_high_demand_skills_scripts_and_routing(self):
+        entries = parse_index_yaml(REPO_ROOT / "skills" / "_index.yaml")
+        self.assertEqual(match_skill("Write a conventional commit message for staged diff", entries).name, "git-automation")
+        self.assertEqual(match_skill("Generate pytest unit tests for auth module", entries).name, "test-generator")
+        self.assertEqual(match_skill("Validate openclaw skill bundle", entries).name, "openclaw-skill-dev")
+        self.assertEqual(match_skill("Deduplicate cold email prospect list", entries).name, "lead-gen-outreach")
+        self.assertEqual(match_skill("Run SEO audit and llms.txt GEO check", entries).name, "growth-seo-audit")
+        self.assertEqual(match_skill("Tell a Nepali folklore story with an emotional hook", entries).name, "grandfather-storytelling")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_dir = pathlib.Path(tmp)
+            # 1. git_prep.py
+            git_repo = tmp_dir / "repo"
+            git_repo.mkdir()
+            subprocess.run(["git", "init", "-q"], cwd=str(git_repo), check=True)
+            subprocess.run(["git", "config", "user.email", "t@example.com"], cwd=str(git_repo), check=True)
+            subprocess.run(["git", "config", "user.name", "T"], cwd=str(git_repo), check=True)
+            (git_repo / "app.py").write_text("x = 1\n", encoding="utf-8")
+            subprocess.run(["git", "add", "app.py"], cwd=str(git_repo), check=True)
+            subprocess.run(["git", "commit", "-q", "-m", "init"], cwd=str(git_repo), check=True)
+            (git_repo / "app.py").write_text("def greet():\n    return 'hi'\n", encoding="utf-8")
+            subprocess.run(["git", "add", "app.py"], cwd=str(git_repo), check=True)
+            g_res = subprocess.run(
+                [sys.executable, str(REPO_ROOT / "skills/git-automation/scripts/git_prep.py"), "--root", str(git_repo), "--staged"],
+                capture_output=True, text=True, check=True,
+            )
+            self.assertEqual(json.loads(g_res.stdout)["suggested_type"], "feat")
+
+            # 2. detect_tests.py
+            (git_repo / "pyproject.toml").write_text("[tool.pytest.ini_options]\n", encoding="utf-8")
+            (git_repo / "test_app.py").write_text("def test_greet(): pass\n", encoding="utf-8")
+            t_res = subprocess.run(
+                [sys.executable, str(REPO_ROOT / "skills/test-generator/scripts/detect_tests.py"), str(git_repo)],
+                capture_output=True, text=True, check=True,
+            )
+            t_data = json.loads(t_res.stdout)
+            self.assertEqual(t_data["framework"], "pytest")
+            self.assertEqual(t_data["target_symbols"][0]["symbol"], "greet")
+
+            # 3. validate_openclaw.py
+            oc_skill = tmp_dir / "my-skill"
+            oc_skill.mkdir()
+            (oc_skill / "SKILL.md").write_text("---\nname: my-skill\ndescription: Short valid skill.\n---\n# Hi\n", encoding="utf-8")
+            o_res = subprocess.run(
+                [sys.executable, str(REPO_ROOT / "skills/openclaw-skill-dev/scripts/validate_openclaw.py"), str(oc_skill)],
+                capture_output=True, text=True, check=True,
+            )
+            self.assertEqual(json.loads(o_res.stdout)["valid_count"], 1)
+
+            # 4. prep_leads.py
+            leads_csv = tmp_dir / "leads.csv"
+            leads_csv.write_text(
+                "email,company,role\nalice@acme.com,Acme,CTO\nalice@acme.com,Acme,CTO\ninfo@beta.io,Beta,Ops\nbad-email,X,Y\n",
+                encoding="utf-8",
+            )
+            l_res = subprocess.run(
+                [sys.executable, str(REPO_ROOT / "skills/lead-gen-outreach/scripts/prep_leads.py"), str(leads_csv)],
+                capture_output=True, text=True, check=True,
+            )
+            l_data = json.loads(l_res.stdout)
+            self.assertEqual(l_data["unique_valid_leads"], 2)
+            self.assertEqual(l_data["duplicate_emails"], 1)
+            self.assertEqual(l_data["generic_role_emails"], 1)
+
+            # 5. audit_seo_geo.py
+            site = tmp_dir / "site"
+            site.mkdir()
+            (site / "index.html").write_text("<html><head><title>Home</title></head><body><h1>Hi</h1></body></html>", encoding="utf-8")
+            (site / "llms.txt").write_text("# Site\n", encoding="utf-8")
+            s_res = subprocess.run(
+                [sys.executable, str(REPO_ROOT / "skills/growth-seo-audit/scripts/audit_seo_geo.py"), str(site)],
+                capture_output=True, text=True, check=True,
+            )
+            s_data = json.loads(s_res.stdout)
+            self.assertTrue(s_data["geo_readiness"]["has_llms_txt"])
+            self.assertIn("meta_description", s_data["pages_with_gaps"][0]["missing"])
+
+            # 6. story_audit.py
+            bad_draft = "Once upon a time, he was very lonely and tears streamed down his face. That is why kindness wins."
+            bad_res = subprocess.run(
+                [sys.executable, str(REPO_ROOT / "skills/grandfather-storytelling/scripts/story_audit.py"), "--text", bad_draft],
+                capture_output=True, text=True, check=True,
+            )
+            bad_data = json.loads(bad_res.stdout)
+            self.assertFalse(bad_data["pass"])
+            self.assertTrue(bad_data["hook_check"]["throat_clearing"])
+            self.assertTrue(bad_data["ending_check"]["abstract_or_moral_flag"])
+
+            good_draft = (
+                "The poorest tailor in Patan refused to charge the mayor a single rupee. "
+                "Every winter for six years the mayor tossed a torn wool coat onto the counter, never looking up. "
+                "On the seventh winter, the tailor lifted the lining and laid six unspent banknotes on the wood. "
+                "I stitch cloth, sir. Not debts."
+            )
+            good_res = subprocess.run(
+                [sys.executable, str(REPO_ROOT / "skills/grandfather-storytelling/scripts/story_audit.py"), "--text", good_draft],
+                capture_output=True, text=True, check=True,
+            )
+            self.assertTrue(json.loads(good_res.stdout)["pass"])
+
+
 if __name__ == "__main__":
     unittest.main()
